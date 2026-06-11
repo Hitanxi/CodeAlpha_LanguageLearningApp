@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinguaLane</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">L</div>
+          <div>
+            <h1>LinguaLane</h1>
+            <p>Daily language practice</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="App sections">
+          <button class="nav-tab active" data-view="dashboard" type="button">
+            <span aria-hidden="true">⌂</span>
+            Dashboard
+          </button>
+          <button class="nav-tab" data-view="lessons" type="button">
+            <span aria-hidden="true">▤</span>
+            Lessons
+          </button>
+          <button class="nav-tab" data-view="flashcards" type="button">
+            <span aria-hidden="true">◫</span>
+            Flashcards
+          </button>
+          <button class="nav-tab" data-view="quiz" type="button">
+            <span aria-hidden="true">?</span>
+            Quiz
+          </button>
+          <button class="nav-tab" data-view="grammar" type="button">
+            <span aria-hidden="true">¶</span>
+            Grammar
+          </button>
+          <button class="nav-tab" data-view="progress" type="button">
+            <span aria-hidden="true">↗</span>
+            Progress
+          </button>
+        </nav>
+
+        <div class="language-picker">
+          <label for="languageSelect">Course</label>
+          <select id="languageSelect">
+            <option value="spanish">Spanish</option>
+            <option value="french">French</option>
+            <option value="japanese">Japanese</option>
+          </select>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="todayLabel">Learning workspace</p>
+            <h2 id="viewTitle">Dashboard</h2>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="resetDailyBtn" type="button" title="Reset today's session" aria-label="Reset today's session">↺</button>
+            <button class="primary-button" id="startPracticeBtn" type="button">Start Practice</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboardView" aria-labelledby="viewTitle">
+          <div class="dashboard-grid">
+            <section class="summary-panel visual-panel">
+              <div>
+                <p class="eyebrow">Today</p>
+                <h3 id="dailyGreeting">Ready for a short session?</h3>
+                <p class="muted">Build your streak with vocabulary, flashcards, grammar, and a quick quiz.</p>
+              </div>
+              <div class="language-orbit" aria-hidden="true">
+                <span>hola</span>
+                <span>merci</span>
+                <span>語</span>
+                <span>verb</span>
+              </div>
+            </section>
+
+            <section class="stat-card">
+              <span class="stat-label">Words learned</span>
+              <strong id="wordsLearnedStat">0</strong>
+              <small id="courseWordCount">0 in this course</small>
+            </section>
+            <section class="stat-card">
+              <span class="stat-label">Quiz accuracy</span>
+              <strong id="accuracyStat">0%</strong>
+              <small id="quizCountStat">0 questions answered</small>
+            </section>
+            <section class="stat-card">
+              <span class="stat-label">Current streak</span>
+              <strong id="streakStat">0</strong>
+              <small>days with completed practice</small>
+            </section>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Suggested lesson</p>
+                  <h3 id="suggestedLessonTitle">Basics</h3>
+                </div>
+                <button class="ghost-button" id="openSuggestedBtn" type="button">Open</button>
+              </div>
+              <div class="lesson-preview" id="suggestedLessonWords"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Custom vocabulary</p>
+                  <h3>Add your own word</h3>
+                </div>
+              </div>
+              <form class="word-form" id="wordForm">
+                <input id="nativeWordInput" type="text" placeholder="Translation" required />
+                <input id="targetWordInput" type="text" placeholder="Target word" required />
+                <input id="hintInput" type="text" placeholder="Hint or context" />
+                <button class="primary-button" type="submit">Add</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="lessonsView">
+          <div class="lesson-layout">
+            <div class="lesson-list" id="lessonList"></div>
+            <section class="panel lesson-detail">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Vocabulary lesson</p>
+                  <h3 id="lessonDetailTitle">Choose a lesson</h3>
+                </div>
+                <button class="primary-button" id="markLessonBtn" type="button">Mark Complete</button>
+              </div>
+              <div class="word-table" id="lessonWordTable"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="flashcardsView">
+          <div class="practice-grid">
+            <section class="flashcard-panel">
+              <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
+                <div class="flashcard-face front">
+                  <p class="eyebrow">Translate</p>
+                  <strong id="cardPrompt">Start a deck</strong>
+                  <span id="cardHint">Tap to reveal</span>
+                </div>
+                <div class="flashcard-face back">
+                  <p class="eyebrow">Answer</p>
+                  <strong id="cardAnswer">Answer</strong>
+                  <span id="cardContext">Context</span>
+                </div>
+              </div>
+              <div class="card-controls">
+                <button class="ghost-button" id="againBtn" type="button">Again</button>
+                <button class="primary-button" id="knowBtn" type="button">Know it</button>
+                <button class="ghost-button" id="nextCardBtn" type="button">Next</button>
+              </div>
+            </section>
+            <section class="panel">
+              <p class="eyebrow">Deck status</p>
+              <h3 id="deckStatus">0 cards available</h3>
+              <div class="mini-meter">
+                <span id="deckMeter"></span>
+              </div>
+              <p class="muted" id="deckTip">Complete words from lessons or add custom vocabulary to grow the deck.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="quizView">
+          <section class="panel quiz-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Multiple choice</p>
+                <h3 id="quizQuestion">Question</h3>
+              </div>
+              <span class="pill" id="quizScorePill">0 / 0</span>
+            </div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+            <button class="primary-button" id="nextQuizBtn" type="button">Next Question</button>
+          </section>
+        </section>
+
+        <section class="view" id="grammarView">
+          <div class="grammar-grid" id="grammarGrid"></div>
+        </section>
+
+        <section class="view" id="progressView">
+          <div class="content-grid">
+            <section class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Course progress</p>
+                  <h3 id="progressHeadline">Keep going</h3>
+                </div>
+              </div>
+              <div class="progress-row">
+                <span>Vocabulary</span>
+                <div class="bar"><span id="vocabProgressBar"></span></div>
+                <strong id="vocabProgressText">0%</strong>
+              </div>
+              <div class="progress-row">
+                <span>Lessons</span>
+                <div class="bar"><span id="lessonProgressBar"></span></div>
+                <strong id="lessonProgressText">0%</strong>
+              </div>
+              <div class="progress-row">
+                <span>Quizzes</span>
+                <div class="bar"><span id="quizProgressBar"></span></div>
+                <strong id="quizProgressText">0%</strong>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Local data</p>
+                  <h3>Storage controls</h3>
+                </div>
+              </div>
+              <div class="storage-actions">
+                <button class="ghost-button" id="exportBtn" type="button">Export JSON</button>
+                <button class="danger-button" id="clearBtn" type="button">Clear Local Data</button>
+              </div>
+              <textarea id="exportOutput" readonly placeholder="Exported progress appears here"></textarea>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
